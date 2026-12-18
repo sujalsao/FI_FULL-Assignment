@@ -1,5 +1,33 @@
 # Intern Assignment: AI Support Ticket Assistant
 
+## Quickstart & Setup
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+
+# 1. Build the local hybrid search index (repeatable)
+python3 -m solution index --tickets data/tickets/past_tickets.json
+
+# 2. Run predictions on a JSONL file of tickets
+python3 -m solution predict --input my_tickets.jsonl --output predictions.jsonl
+
+# 3. Evaluate on practice_tickets.json and generate submission/metrics.json
+python3 -m solution evaluate --gold data/tickets/practice_tickets.json --out submission/metrics.json
+
+# 4. View a ticket with role-based access control
+python3 -m solution view --predictions predictions.jsonl --ticket-id T-20003 --role client
+python3 -m solution view --predictions predictions.jsonl --ticket-id T-20003 --role developer --user dev_17 --assigned-to dev_17
+
+# Run unit tests
+python3 -m unittest discover -s tests -v
+```
+
+---
+
+
 > ## Important: report writing rules
 > The report must be written entirely by you, without AI assistance.
 >
